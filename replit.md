@@ -4,7 +4,7 @@
 Professional landing page for "Barber Shop Visagismo," a barber business specializing in visagismo (personalized image consulting for men). The site showcases transformation services with before/after galleries and WhatsApp booking integration.
 
 ## Design System
-- **Primary Color**: Teal Blue (#1e4d5c / HSL 195 55% 28%)
+- **Primary Color**: Navy Blue (#1a2f5a / HSL 220 60% 25%)
 - **Accent Color**: Lime Green (HSL 84 60% 55%)
 - **Typography**: 
   - Headings: Montserrat (700-800 weight)
@@ -47,7 +47,7 @@ All content is in Spanish (Argentina dialect) as specified for the target audien
 
 ## Recent Changes (October 31, 2025)
 - Initial project setup and complete landing page implementation
-- Configured custom design system with teal/lime color scheme
+- Configured custom design system with navy blue/lime color scheme
 - Generated 6 professional barber shop images
 - Implemented all 8 required sections with exact Spanish copy
 - Added WhatsApp booking integration across all CTAs
@@ -61,6 +61,9 @@ All content is in Spanish (Argentina dialect) as specified for the target audien
   - Functional contact form with validation (nombre, email, teléfono, comentario)
   - Success toast notifications
   - Responsive 2-column layout (stacks on mobile)
+- Moved Final CTA section (navy blue background) to appear before Contact section
+- Changed primary color from teal to navy blue (#1a2f5a) throughout entire site
+- Updated Final CTA button to use lime green accent color for better contrast against navy background
 - Tested end-to-end functionality successfully including form validation
 
 ## Running the Project

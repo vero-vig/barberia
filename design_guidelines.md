@@ -20,7 +20,7 @@
 **Primary Colors**:
 - Black/Dark Gray (#1a1a1a, #2d2d2d): Backgrounds, confidence, masculinity, elegance
 - White (#ffffff): Text, cleanliness, professionalism
-- Teal Blue/Dark Blue (#1e4d5c, #2c5f6f): Trust, tranquility, security
+- Navy Blue (#1a2f5a, #2d4a7c): Trust, professionalism, authority, elegance
 
 **Accent Colors**:
 - Lime Green (#a4d65e) OR Soft Orange (#ff8a5b): Freshness, energy, modern vitality
@@ -105,7 +105,7 @@ Each card: Icon (scissors, razor, clippers), service name, brief description
 ## Component Library
 
 **Buttons**: 
-- Primary: Teal blue or lime green background, white text, px-8 py-4, rounded-lg
+- Primary: Navy blue or lime green background, white text, px-8 py-4, rounded-lg
 - Blur treatment when over images
 - No custom hover states needed
 

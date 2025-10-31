@@ -377,9 +377,8 @@ export default function Home() {
           </p>
           <Button
             asChild
-            variant="secondary"
             size="lg"
-            className="text-lg px-8 py-6 h-auto"
+            className="text-lg px-8 py-6 h-auto bg-accent text-accent-foreground border-accent-border overflow-visible hover-elevate active-elevate-2"
             data-testid="button-final-cta"
           >
             <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
