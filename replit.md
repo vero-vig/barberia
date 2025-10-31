@@ -1,0 +1,76 @@
+# Barber Shop Visagismo - Landing Page
+
+## Project Overview
+Professional landing page for "Barber Shop Visagismo," a barber business specializing in visagismo (personalized image consulting for men). The site showcases transformation services with before/after galleries and WhatsApp booking integration.
+
+## Design System
+- **Primary Color**: Teal Blue (#1e4d5c / HSL 195 55% 28%)
+- **Accent Color**: Lime Green (HSL 84 60% 55%)
+- **Typography**: 
+  - Headings: Montserrat (700-800 weight)
+  - Body: Open Sans (400-500 weight)
+- **Aesthetic**: Dark masculine theme with professional, modern styling
+
+## Features
+✅ **7 Complete Sections**:
+1. Hero - Full-screen introduction with barber shop imagery
+2. About - Personal story and visagismo philosophy
+3. Services - 4 service offerings (Corte, Barba, Asesoría, Pack completo)
+4. Tools Image - Professional barber equipment showcase
+5. Testimonials - 3 client success stories
+6. Gallery - Before/after transformation images
+7. Contact - WhatsApp booking CTA
+8. Final CTA - Strong conversion section
+9. Footer - Branding
+
+✅ **WhatsApp Integration**: All CTAs link to wa.me/5491112345678 with pre-filled Spanish message
+
+✅ **Smooth Scrolling Navigation**: Fixed header with instant smooth-scroll to sections
+
+✅ **Responsive Design**: Mobile-first approach with breakpoints for all devices
+
+✅ **Professional Images**: 6 AI-generated images showcasing barber shop interior, transformations, and tools
+
+✅ **SEO Optimized**: Meta tags, Open Graph, descriptive titles
+
+## Technical Stack
+- React 18 with Wouter routing
+- Vite build tool
+- TailwindCSS + shadcn/ui components
+- TypeScript
+- No backend required (static landing page)
+
+## Content Language
+All content is in Spanish (Argentina dialect) as specified for the target audience.
+
+## Recent Changes (October 31, 2025)
+- Initial project setup and complete landing page implementation
+- Configured custom design system with teal/lime color scheme
+- Generated 6 professional barber shop images
+- Implemented all 7 required sections with exact Spanish copy
+- Added WhatsApp booking integration across all CTAs
+- Configured smooth scroll navigation
+- Implemented responsive mobile design
+- Added SEO meta tags and Open Graph data
+- Tested end-to-end functionality successfully
+
+## Running the Project
+The application runs on port 5000 via the "Start application" workflow:
+```
+npm run dev
+```
+
+## File Structure
+- `client/src/pages/home.tsx` - Main landing page component
+- `client/src/App.tsx` - App router configuration
+- `client/src/index.css` - Global styles and design tokens
+- `client/index.html` - HTML entry point with fonts and SEO
+- `tailwind.config.ts` - Tailwind configuration with custom colors
+- `attached_assets/generated_images/` - Professional barber shop images
+
+## User Preferences
+- Spanish language for all content
+- Dark, masculine aesthetic
+- Focus on before/after transformations
+- WhatsApp as primary booking method
+- Professional, high-quality visual presentation
