@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -15,6 +16,9 @@ import confidentManImage from "@assets/generated_images/Confident_man_after_hair
 import toolsImage from "@assets/generated_images/Professional_barber_tools_closeup_8a21e7b0.png";
 import beardTransform from "@assets/generated_images/Beard_transformation_before_after_018b9fb4.png";
 import matureTransform from "@assets/generated_images/Complete_makeover_transformation_mature_man_0b1ecbaa.png";
+import marcosPhoto from "@assets/stock_images/professional_headsho_340b8a66.jpg";
+import lucianoPhoto from "@assets/stock_images/professional_headsho_800055bb.jpg";
+import diegoPhoto from "@assets/stock_images/professional_headsho_a14f7caa.jpg";
 
 const WHATSAPP_NUMBER = "5491112345678";
 const WHATSAPP_MESSAGE = encodeURIComponent("Hola! Me gustaría reservar un turno para un corte y visagismo.");
@@ -273,9 +277,10 @@ export default function Home() {
                 "Nunca pensé que un corte de pelo podía hacerme sentir tan seguro en el trabajo. ¡Gracias por tanto detalle!"
               </p>
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                  <span className="font-heading font-bold text-primary">M</span>
-                </div>
+                <Avatar className="w-12 h-12">
+                  <AvatarImage src={marcosPhoto} alt="Marcos" />
+                  <AvatarFallback>M</AvatarFallback>
+                </Avatar>
                 <div>
                   <p className="font-semibold">Marcos</p>
                   <p className="text-sm text-muted-foreground">35 años</p>
@@ -291,9 +296,10 @@ export default function Home() {
                 "Me encantó la experiencia. No es como cualquier barbería, se nota el enfoque profesional."
               </p>
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                  <span className="font-heading font-bold text-primary">L</span>
-                </div>
+                <Avatar className="w-12 h-12">
+                  <AvatarImage src={lucianoPhoto} alt="Luciano" />
+                  <AvatarFallback>L</AvatarFallback>
+                </Avatar>
                 <div>
                   <p className="font-semibold">Luciano</p>
                   <p className="text-sm text-muted-foreground">28 años</p>
@@ -309,9 +315,10 @@ export default function Home() {
                 "Salí renovado. Es mucho más que un corte, es autoestima."
               </p>
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-                  <span className="font-heading font-bold text-primary">D</span>
-                </div>
+                <Avatar className="w-12 h-12">
+                  <AvatarImage src={diegoPhoto} alt="Diego" />
+                  <AvatarFallback>D</AvatarFallback>
+                </Avatar>
                 <div>
                   <p className="font-semibold">Diego</p>
                   <p className="text-sm text-muted-foreground">42 años</p>
