@@ -363,6 +363,32 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Final CTA Section */}
+      <section className="py-20 md:py-32 bg-primary text-primary-foreground">
+        <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+          <h2
+            className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl mb-6"
+            data-testid="text-final-cta-title"
+          >
+            Tu mejor versión empieza con un corte.
+          </h2>
+          <p className="text-lg mb-10 opacity-90" data-testid="text-final-cta-subtitle">
+            No postergues más, reservá ahora tu turno y empezá a verte como querés.
+          </p>
+          <Button
+            asChild
+            variant="secondary"
+            size="lg"
+            className="text-lg px-8 py-6 h-auto"
+            data-testid="button-final-cta"
+          >
+            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
+              ¡Reservá tu lugar ahora!
+            </a>
+          </Button>
+        </div>
+      </section>
+
       {/* Contact Section */}
       <section className="py-20 md:py-32 bg-card" id="contacto">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -543,32 +569,6 @@ export default function Home() {
               </Card>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Final CTA Section */}
-      <section className="py-20 md:py-32 bg-primary text-primary-foreground">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-          <h2
-            className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl mb-6"
-            data-testid="text-final-cta-title"
-          >
-            Tu mejor versión empieza con un corte.
-          </h2>
-          <p className="text-lg mb-10 opacity-90" data-testid="text-final-cta-subtitle">
-            No postergues más, reservá ahora tu turno y empezá a verte como querés.
-          </p>
-          <Button
-            asChild
-            variant="secondary"
-            size="lg"
-            className="text-lg px-8 py-6 h-auto"
-            data-testid="button-final-cta"
-          >
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
-              ¡Reservá tu lugar ahora!
-            </a>
-          </Button>
         </div>
       </section>
 
