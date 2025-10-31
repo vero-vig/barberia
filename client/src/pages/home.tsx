@@ -337,14 +337,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="group relative overflow-hidden rounded-md" data-testid="gallery-item-1">
-              <img
-                src={transformImage1}
-                alt="Before and after haircut transformation"
-                className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-            </div>
+          <div className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
             <div className="group relative overflow-hidden rounded-md" data-testid="gallery-item-2">
               <img
                 src={beardTransform}
