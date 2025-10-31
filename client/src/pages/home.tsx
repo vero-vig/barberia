@@ -1,6 +1,14 @@
-import { Scissors, Users, Sparkles, MessageCircle } from "lucide-react";
+import { Scissors, Users, Sparkles, MessageCircle, MapPin, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
 import heroImage from "@assets/generated_images/Modern_barber_shop_interior_e4e8f1a2.png";
 import transformImage1 from "@assets/generated_images/Before_after_haircut_transformation_031768ba.png";
 import confidentManImage from "@assets/generated_images/Confident_man_after_haircut_b522f094.png";
@@ -12,7 +20,44 @@ const WHATSAPP_NUMBER = "5491112345678";
 const WHATSAPP_MESSAGE = encodeURIComponent("Hola! Me gustaría reservar un turno para un corte y visagismo.");
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`;
 
+const contactFormSchema = z.object({
+  nombre: z.string().min(2, "El nombre debe tener al menos 2 caracteres"),
+  email: z.string().email("Ingresá un email válido"),
+  telefono: z.string().min(8, "Ingresá un teléfono válido"),
+  comentario: z.string().min(10, "El comentario debe tener al menos 10 caracteres"),
+});
+
+type ContactFormData = z.infer<typeof contactFormSchema>;
+
 export default function Home() {
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const form = useForm<ContactFormData>({
+    resolver: zodResolver(contactFormSchema),
+    defaultValues: {
+      nombre: "",
+      email: "",
+      telefono: "",
+      comentario: "",
+    },
+  });
+
+  const onSubmit = async (data: ContactFormData) => {
+    setIsSubmitting(true);
+    
+    // Simulación de envío - en producción conectarías con un backend o servicio de email
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    toast({
+      title: "¡Mensaje enviado!",
+      description: "Te contactaremos pronto. Gracias por tu interés.",
+    });
+    
+    form.reset();
+    setIsSubmitting(false);
+  };
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -319,29 +364,185 @@ export default function Home() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-20 md:py-32" id="contacto">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-          <h2
-            className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl mb-6"
-            data-testid="text-contact-title"
-          >
-            ¿Listo para tu cambio?
-          </h2>
-          <p className="text-lg text-muted-foreground mb-10" data-testid="text-contact-subtitle">
-            Agenda tu turno fácil y rápido por WhatsApp.
-            <br />
-            Atiendo con cita previa.
-          </p>
-          <Button
-            asChild
-            size="lg"
-            className="text-lg px-8 py-6 h-auto"
-            data-testid="button-contact-whatsapp"
-          >
-            <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
-              Reservar por WhatsApp
-            </a>
-          </Button>
+      <section className="py-20 md:py-32 bg-card" id="contacto">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2
+              className="font-heading font-bold text-3xl sm:text-4xl md:text-5xl mb-4"
+              data-testid="text-contact-title"
+            >
+              Contacto
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Visitanos, escribinos o reservá tu turno
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12">
+            {/* Contact Info */}
+            <div className="space-y-8">
+              <div>
+                <h3 className="font-heading font-semibold text-2xl mb-6">
+                  Información de contacto
+                </h3>
+                <div className="space-y-6">
+                  <div className="flex items-start gap-4" data-testid="contact-address">
+                    <div className="w-12 h-12 bg-primary/10 rounded-md flex items-center justify-center flex-shrink-0">
+                      <MapPin className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-1">Dirección</h4>
+                      <p className="text-muted-foreground">
+                        Av. Santa Fe 2845, Piso 3
+                        <br />
+                        Palermo, CABA
+                        <br />
+                        Buenos Aires, Argentina
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4" data-testid="contact-phone">
+                    <div className="w-12 h-12 bg-primary/10 rounded-md flex items-center justify-center flex-shrink-0">
+                      <Phone className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-1">WhatsApp</h4>
+                      <a
+                        href={WHATSAPP_LINK}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        +54 9 11 1234-5678
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4" data-testid="contact-email">
+                    <div className="w-12 h-12 bg-primary/10 rounded-md flex items-center justify-center flex-shrink-0">
+                      <Mail className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold mb-1">Email</h4>
+                      <a
+                        href="mailto:contacto@visagismo.com.ar"
+                        className="text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        contacto@visagismo.com.ar
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-6 border-t border-border">
+                <h4 className="font-semibold mb-3">Horarios de atención</h4>
+                <div className="space-y-2 text-muted-foreground">
+                  <p>Lunes a Viernes: 10:00 - 20:00</p>
+                  <p>Sábados: 9:00 - 18:00</p>
+                  <p className="text-sm">Domingos cerrado</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Contact Form */}
+            <div>
+              <Card className="p-8">
+                <h3 className="font-heading font-semibold text-2xl mb-6">
+                  Envianos un mensaje
+                </h3>
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <FormField
+                      control={form.control}
+                      name="nombre"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Nombre completo</FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="Juan Pérez"
+                              data-testid="input-nombre"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="email"
+                              placeholder="juan@ejemplo.com"
+                              data-testid="input-email"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="telefono"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Teléfono</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="tel"
+                              placeholder="+54 9 11 1234-5678"
+                              data-testid="input-telefono"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="comentario"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Comentario</FormLabel>
+                          <FormControl>
+                            <Textarea
+                              placeholder="Contanos qué servicio te interesa o dejanos tu consulta..."
+                              className="min-h-32 resize-none"
+                              data-testid="input-comentario"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      size="lg"
+                      disabled={isSubmitting}
+                      data-testid="button-enviar-mensaje"
+                    >
+                      {isSubmitting ? "Enviando..." : "Enviar mensaje"}
+                    </Button>
+                  </form>
+                </Form>
+              </Card>
+            </div>
+          </div>
         </div>
       </section>
 
