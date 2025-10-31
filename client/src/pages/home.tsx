@@ -16,9 +16,9 @@ import confidentManImage from "@assets/generated_images/Confident_man_after_hair
 import toolsImage from "@assets/generated_images/Professional_barber_tools_closeup_8a21e7b0.png";
 import beardTransform from "@assets/generated_images/Beard_transformation_before_after_018b9fb4.png";
 import matureTransform from "@assets/generated_images/Complete_makeover_transformation_mature_man_0b1ecbaa.png";
-import marcosPhoto from "@assets/stock_images/professional_headsho_340b8a66.jpg";
-import lucianoPhoto from "@assets/stock_images/professional_headsho_800055bb.jpg";
-import diegoPhoto from "@assets/stock_images/professional_headsho_a14f7caa.jpg";
+import marcosPhoto from "@assets/generated_images/Marcos_35_years_headshot_0dea6914.png";
+import lucianoPhoto from "@assets/generated_images/Luciano_28_years_headshot_30ec5865.png";
+import diegoPhoto from "@assets/generated_images/Diego_42_years_headshot_40e8c2a1.png";
 
 const WHATSAPP_NUMBER = "5491112345678";
 const WHATSAPP_MESSAGE = encodeURIComponent("Hola! Me gustaría reservar un turno para un corte y visagismo.");
@@ -278,7 +278,7 @@ export default function Home() {
               </p>
               <div className="flex items-center gap-3">
                 <Avatar className="w-12 h-12">
-                  <AvatarImage src={marcosPhoto} alt="Marcos" />
+                  <AvatarImage src={marcosPhoto} alt="Marcos" className="object-cover" />
                   <AvatarFallback>M</AvatarFallback>
                 </Avatar>
                 <div>
@@ -297,7 +297,7 @@ export default function Home() {
               </p>
               <div className="flex items-center gap-3">
                 <Avatar className="w-12 h-12">
-                  <AvatarImage src={lucianoPhoto} alt="Luciano" />
+                  <AvatarImage src={lucianoPhoto} alt="Luciano" className="object-cover" />
                   <AvatarFallback>L</AvatarFallback>
                 </Avatar>
                 <div>
@@ -316,7 +316,7 @@ export default function Home() {
               </p>
               <div className="flex items-center gap-3">
                 <Avatar className="w-12 h-12">
-                  <AvatarImage src={diegoPhoto} alt="Diego" />
+                  <AvatarImage src={diegoPhoto} alt="Diego" className="object-cover" />
                   <AvatarFallback>D</AvatarFallback>
                 </Avatar>
                 <div>
