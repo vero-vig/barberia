@@ -45,7 +45,7 @@ Professional landing page for "Barber Shop Visagismo," a barber business special
 ## Content Language
 All content is in Spanish (Argentina dialect) as specified for the target audience.
 
-## Recent Changes (October 31, 2025)
+## Recent Changes (November 10, 2025)
 - Initial project setup and complete landing page implementation
 - Configured custom design system with navy blue/lime color scheme
 - Generated 6 professional barber shop images
@@ -67,6 +67,7 @@ All content is in Spanish (Argentina dialect) as specified for the target audien
 - Removed first gallery image, kept only 2 transformation images in 2-column layout
 - Added professional headshot photos for all 3 testimonials (Marcos 35, Luciano 28, Diego 42)
 - All testimonial photos are square format (1:1) with object-cover to prevent distortion
+- Changed Hero title to "Transformate y sentite auténtico" (simplified and more direct)
 - Tested end-to-end functionality successfully including form validation
 
 ## Running the Project

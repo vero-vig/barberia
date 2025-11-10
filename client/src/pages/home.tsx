@@ -126,9 +126,7 @@ export default function Home() {
             className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl mb-6 leading-tight"
             data-testid="text-hero-title"
           >
-            Transformá tu imagen.
-            <br />
-            <span className="text-primary">Sentite seguro y auténtico.</span>
+            <span className="text-primary">Transformate y sentite auténtico</span>
           </h1>
           <p
             className="text-lg sm:text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto mb-10 leading-relaxed"
